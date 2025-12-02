@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang='ru'>
+<head>
+<meta charset='UTF-8'>
+<title>Формирование заказа поставщику</title>
+<script>
+async function loadSuppliers() {
+  const select = document.getElementById('supplierId');
+  const res = await fetch('/suppliers');
+  const suppliers = await res.json();
+  suppliers.forEach(s => {
+    const opt = document.createElement('option');
+    opt.value = s.id;
+    opt.text = s.name;
+    select.add(opt);
+  });
+}
+window.onload = loadSuppliers;
+</script>
+</head>
+<body>
+<h2>Сформировать заказ поставщику</h2>
+<form method='POST' action='/create-order'>
+  <label>Поставщик:
+    <select id='supplierId' name='supplierId' required></select>
+  </label><br/><br/>
+
+  <label>Период анализа (дней):
+    <select name='analysisDays'>
+      <option value='7'>7</option>
+      <option value='10'>10</option>
+      <option value='30' selected>30</option>
+    </select>
+  </label><br/><br/>
+
+  <label>Период заказа (дней):
+    <select name='forecastDays'>
+      <option value='7'>7</option>
+      <option value='14' selected>14</option>
+      <option value='21'>21</option>
+    </select>
+  </label><br/><br/>
+
+  <label>Упаковка по умолчанию:
+    <input name='packageSize' value='10'/>
+  </label><br/><br/>
+
+  <label>Резерв если нет товара (%):
+    <input name='reservePercent' value='30'/>
+  </label><br/><br/>
+
+  <button type='submit'>Сформировать заказ</button>
+</form>
+</body>
+</html>

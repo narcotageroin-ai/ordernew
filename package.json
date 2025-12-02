@@ -1,0 +1,13 @@
+{
+  "name": "moysklad-order-bot",
+  "version": "1.0.0",
+  "description": "Формирование заказов поставщику на основании анализа продаж",
+  "main": "app.js",
+  "scripts": { "start": "node app.js" },
+  "dependencies": {
+    "express": "^4.18.2",
+    "node-fetch": "^2.6.12",
+    "body-parser": "^1.20.2",
+    "dotenv": "^16.3.1"
+  }
+}
